@@ -1,0 +1,53 @@
+type VideoItem = 
+ record {
+   category: Category;
+   id: VideoId;
+   thumbnailUrl: text;
+   title: text;
+   videoUrl: text;
+ };
+type VideoId = nat;
+type Timestamp = int;
+type LiveStream = 
+ record {
+   isLive: bool;
+   streamUrl: text;
+   title: text;
+ };
+type Category = 
+ variant {
+   crime;
+   entertainment;
+   international;
+   national;
+   politics;
+   talkShow;
+ };
+type ArticleId = nat;
+type Article = 
+ record {
+   category: Category;
+   content: text;
+   id: ArticleId;
+   isBreaking: bool;
+   isFeatured: bool;
+   thumbnailUrl: text;
+   timestamp: Timestamp;
+   title: text;
+ };
+service : {
+  addArticle: (title: text, content: text, category: Category, thumbnailUrl:
+   text, isBreaking: bool, isFeatured: bool) -> (ArticleId);
+  addVideo: (title: text, thumbnailUrl: text, videoUrl: text, category:
+   Category) -> (VideoId);
+  deleteArticle: (id: ArticleId) -> ();
+  deleteVideo: (id: VideoId) -> ();
+  getAllVideos: () -> (vec VideoItem) query;
+  getArticlesByCategory: (category: Category) -> (vec Article) query;
+  getBreakingHeadlines: () -> (vec text) query;
+  getFeaturedArticle: () -> (opt Article) query;
+  getLatestArticles: (count: nat) -> (vec Article) query;
+  getLiveStream: () -> (LiveStream) query;
+  getVideosByCategory: (category: Category) -> (vec VideoItem) query;
+  setLiveStream: (stream: LiveStream) -> ();
+}

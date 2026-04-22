@@ -1,0 +1,26 @@
+{
+  "overview": "Creative Vision 24-7 is a professional Bangladeshi news channel website featuring live TV streaming, breaking news ticker, categorized news sections, talk shows, and video galleries — styled with a dark theme and red accents matching broadcast news standards.",
+  "features": [
+    "Live TV streaming player with prominent hero display",
+    "Auto-scrolling breaking news ticker with pause-on-hover",
+    "Categorized news sections: National, International, Crime, Politics, Entertainment",
+    "Talk Show and Video Gallery sections",
+    "Bengali language content throughout",
+    "Dark theme with red (#cc0000) accents",
+    "Responsive mobile and desktop layout",
+    "Search functionality across all news content",
+    "Social media integration (Facebook, YouTube, Twitter, Instagram)"
+  ],
+  "category": "news",
+  "tags": [
+    "news",
+    "bangladesh",
+    "tv",
+    "live-streaming",
+    "bengali",
+    "media",
+    "entertainment",
+    "magazine"
+  ],
+  "last_updated": "2026-04-22T19:04:51.318Z"
+}

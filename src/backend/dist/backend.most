@@ -1,0 +1,51 @@
+// Version: 1.0.0
+type ArticleId__355172721 = ArticleId__678690314;
+type ArticleId__678690314 = Nat;
+type Article__571296577 =
+  {
+    category : Category__267942993;
+    content : Text;
+    id : ArticleId__355172721;
+    isBreaking : Bool;
+    isFeatured : Bool;
+    thumbnailUrl : Text;
+    timestamp : Timestamp__226875429;
+    title : Text
+  };
+type Article__687494929 = Article__571296577;
+type Category__267942993 = Category__936342486;
+type Category__719885338 = Category__936342486;
+type Category__936342486 =
+  {#crime; #entertainment; #international; #national; #politics; #talkShow};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Timestamp__226875429 = Timestamp__301639476;
+type Timestamp__301639476 = Int;
+type VideoId__453918712 = VideoId__498652803;
+type VideoId__498652803 = Nat;
+type VideoItem__480726716 = VideoItem__78888343;
+type VideoItem__78888343 =
+  {
+    category : Category__719885338;
+    id : VideoId__453918712;
+    thumbnailUrl : Text;
+    title : Text;
+    videoUrl : Text
+  };
+actor {
+  stable articles :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Article__687494929]];
+      var elementIndex : Nat__490723111
+    };
+  stable var liveStream : {isLive : Bool; streamUrl : Text; title : Text};
+  stable var nextArticleId : Nat;
+  stable var nextVideoId : Nat;
+  stable videos :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?VideoItem__480726716]];
+      var elementIndex : Nat__490723111
+    }
+};
